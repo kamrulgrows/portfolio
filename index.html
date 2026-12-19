@@ -2102,6 +2102,73 @@
         }, 220);
       }
     })();
+
+    // ==================== CLEAN URL ROUTER (NO HASH #) ====================
+    (function initCleanUrls() {
+      const idToSlug = {
+        top: 'home',
+        work: 'case-studies',
+        services: 'services',
+        certifications: 'certificates',
+        about: 'about',
+        faq: 'faq',
+        experience: 'experience',
+        highlights: 'testimonials'
+      };
+      const slugToId = Object.fromEntries(
+        Object.entries(idToSlug).map(([id, slug]) => [slug, id])
+      );
+
+      function scrollToSection(id, updateUrl) {
+        if (id === 'top') {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        } else {
+          const target = document.getElementById(id);
+          if (!target) return;
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+        if (updateUrl && window.location.protocol !== 'file:') {
+          const slug = idToSlug[id];
+          if (slug) {
+            try {
+              window.history.pushState({ section: id }, '', '/' + slug);
+            } catch (e) {
+              // Ignore inside restricted preview iframes
+            }
+          }
+        }
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(link => {
+        link.addEventListener('click', e => {
+          const raw = link.getAttribute('href').slice(1);
+          if (!raw || !idToSlug[raw]) return;
+          e.preventDefault();
+          scrollToSection(raw, true);
+        });
+      });
+
+      window.addEventListener('popstate', e => {
+        if (e.state && e.state.section) {
+          scrollToSection(e.state.section, false);
+          return;
+        }
+        const slug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+        if (slugToId[slug]) scrollToSection(slugToId[slug], false);
+        else if (!slug) scrollToSection('top', false);
+      });
+
+      // Direct visit support (e.g., kamrul.bond/services or /case-studies)
+      const initialSlug = window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase();
+      if (initialSlug && slugToId[initialSlug]) {
+        setTimeout(() => scrollToSection(slugToId[initialSlug], false), 120);
+      } else if (window.location.hash) {
+        const hashId = window.location.hash.slice(1);
+        if (idToSlug[hashId]) {
+          setTimeout(() => scrollToSection(hashId, true), 120);
+        }
+      }
+    })();
   </script>
 </body>
 </html>
