@@ -644,18 +644,20 @@
     }
     .biz-label-pill {
       display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 14px;
-      border-radius: 9999px;
-      background: #ffffff;
-      border: 1px solid rgba(17, 17, 19, 0.1);
-      box-shadow: 0 8px 20px -12px rgba(17, 17, 19, 0.16);
-      font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
+      align-items: baseline;
+      gap: 0.28em;
+      font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: -0.015em;
+      color: #52525b;
+    }
+    .biz-label-pill .biz-serif {
+      font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 1.24em;
+      letter-spacing: -0.01em;
       color: #111113;
     }
     .biz-label-dot {
@@ -679,9 +681,7 @@
         width: 22px;
       }
       .biz-label-pill {
-        font-size: 10px;
-        letter-spacing: 0.06em;
-        padding: 5px 12px;
+        font-size: 13.5px;
       }
       .serif-pill-hero {
         font-size: 1.08em;
@@ -797,7 +797,7 @@
           <div class="biz-label-row">
             <span class="biz-label-line" aria-hidden="true"></span>
             <p class="biz-label-pill">
-              <span>Businesses I’ve worked with</span>
+              <span>Businesses I’ve</span> <span class="biz-serif">worked with</span>
             </p>
             <span class="biz-label-line is-right" aria-hidden="true"></span>
           </div>
@@ -1866,9 +1866,6 @@
         <div class="relative z-10 ${animClass}">
           <div class="mb-4 flex items-center gap-2.5 pr-12">
             <span class="inline-flex items-center gap-0.5 text-[13px] tracking-[0.06em] text-[#111113]" aria-label="5 out of 5 stars">★★★★★</span>
-            <span class="inline-flex items-center gap-1 rounded-full border border-[#111113]/12 bg-[#e8ff55] px-2.5 py-0.5 text-[10px] font-semibold text-[#111113]">
-              Verified Client
-            </span>
           </div>
 
           <p class="text-[14.5px] font-normal leading-[1.68] tracking-[-0.01em] text-[#27272a] sm:text-[16px]">
